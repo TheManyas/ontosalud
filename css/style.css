@@ -1,0 +1,645 @@
+/* =========================================
+   1. VARIABLES Y CONFIGURACIÓN GENERAL
+   ========================================= */
+:root {
+    /* Paleta de Colores Premium (Navy Blue & Gold) */
+    --color-primary: #0A192F;    /* Azul Oscuro Profundo */
+    --color-secondary: #D4AF37;  /* Dorado */
+    --color-text: #8892b0;       /* Gris Azulado (Textos) */
+    --color-white: #e6f1ff;      /* Blanco Suave */
+    --color-light-bg: #f4f6f8;   /* Gris muy claro para fondos */
+
+    /* Fuentes */
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Lato', sans-serif;
+
+    /* Efectos */
+    --shadow-card: 0 15px 35px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease-in-out;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    /* SOLUCIÓN AL PROBLEMA DE LA LÍNEA BLANCA: */
+    overflow-x: hidden;
+    position: relative;
+}
+
+body {
+    font-family: var(--font-body);
+    color: #333;
+    line-height: 1.6;
+    background-color: #fff;
+}
+
+/* Tipografía y Utilidades */
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--color-primary);
+}
+
+a { text-decoration: none; color: inherit; transition: var(--transition); }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.text-gold { color: var(--color-secondary); }
+.text-blue { color: var(--color-primary); }
+.section-padding { padding: 80px 0; }
+.mt-20 { margin-top: 20px; }
+.mt-10 { margin-top: 10px; }
+.mb-40 { margin-bottom: 40px; }
+.text-center { text-align: center; }
+
+/* Botones Premium */
+.btn-primary {
+    display: inline-block;
+    background-color: var(--color-secondary);
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    border: 2px solid var(--color-secondary);
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: var(--color-secondary);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    display: inline-block;
+    background-color: transparent;
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 4px;
+    font-weight: 600;
+    border: 2px solid #fff;
+}
+
+.btn-outline:hover {
+    background-color: #fff;
+    color: var(--color-primary);
+}
+
+.btn-text {
+    color: var(--color-secondary);
+    font-weight: 700;
+    border-bottom: 2px solid var(--color-secondary);
+}
+
+/* =========================================
+   2. HEADER & NAVEGACIÓN
+   ========================================= */
+header {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: var(--transition);
+    padding: 20px 0;
+    background: transparent;
+}
+
+header.scrolled {
+    background: rgba(10, 25, 47, 0.95);
+    padding: 10px 0;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-container {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.logo-icon { color: var(--color-secondary); margin-right: 5px; }
+
+.nav-menu ul { display: flex; gap: 30px; align-items: center; }
+.nav-menu a { color: #fff; font-weight: 500; font-size: 0.95rem; }
+.nav-menu a:hover, .nav-menu a.active { color: var(--color-secondary); }
+
+.nav-menu .btn-nav {
+    padding: 8px 20px;
+    border: 1px solid var(--color-secondary);
+}
+
+.menu-toggle { display: none; cursor: pointer; }
+.bar { display: block; width: 25px; height: 3px; background-color: #fff; margin: 5px auto; transition: var(--transition); }
+
+/* =========================================
+   3. HERO SLIDER (INICIO)
+   ========================================= */
+.hero-slider {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    color: #fff;
+}
+
+.slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1s ease-in-out, transform 6s ease;
+    transform: scale(1);
+    display: flex;
+    align-items: center;
+}
+
+.slide.active {
+    opacity: 1;
+    z-index: 1;
+    transform: scale(1.05); /* Efecto Zoom Lento */
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(to right, rgba(10, 25, 47, 0.9) 0%, rgba(10, 25, 47, 0.4) 100%);
+    z-index: 2;
+}
+
+.slide-content {
+    position: relative;
+    z-index: 3;
+    max-width: 700px;
+    padding-left: 2rem;
+    padding-right: 1rem; /* Margen seguridad móvil */
+}
+
+.slide-content h1 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.slide-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: var(--color-white);
+}
+
+.slider-controls {
+    position: absolute;
+    bottom: 50px; right: 50px;
+    z-index: 10;
+    display: flex;
+    gap: 15px;
+}
+
+.prev-slide, .next-slide {
+    width: 50px; height: 50px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    color: #fff;
+}
+
+.prev-slide:hover, .next-slide:hover {
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary);
+}
+
+/* =========================================
+   4. SECCIÓN SERVICIOS (TARJETAS)
+   ========================================= */
+.features-summary {
+    position: relative;
+    margin-top: -80px; /* Muerde el slider */
+    z-index: 20;
+    padding-bottom: 80px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-card);
+    text-align: center;
+    transition: var(--transition);
+    border-bottom: 3px solid transparent;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    border-bottom-color: var(--color-secondary);
+}
+
+.feature-card i {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--color-secondary);
+}
+
+/* =========================================
+   5. SECCIÓN NOSOTROS Y EXTRAS
+   ========================================= */
+.bg-light { background-color: var(--color-light-bg); }
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-image { position: relative; }
+
+.image-frame {
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 20px 20px 0px rgba(10, 25, 47, 0.1);
+}
+
+.experience-badge {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    background-color: var(--color-secondary);
+    color: #fff;
+    padding: 20px 30px;
+    border-radius: 8px;
+    z-index: 3;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.count-number { font-size: 2.5rem; font-weight: 700; display: block; line-height: 1; }
+.sub-heading { color: var(--color-secondary); font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; }
+.check-list li { margin-bottom: 10px; font-size: 1.05rem; }
+.check-list i { color: var(--color-secondary); margin-right: 10px; }
+
+/* =========================================
+   6. ENCABEZADOS DE PÁGINAS INTERNAS
+   ========================================= */
+.page-header {
+    height: 50vh;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.page-header h1 {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    font-size: 3.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   7. GALERÍA REDISEÑADA (ESTILO "CARD")
+   ========================================= */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 50px;
+}
+
+.gallery-item {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover { transform: translateY(-5px); }
+
+.case-header {
+    padding: 20px 25px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+.case-header h3 { margin: 0; font-size: 1.1rem; color: var(--color-primary); }
+
+.case-badge {
+    background-color: var(--color-light-bg);
+    color: var(--color-secondary);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.ba-slider {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    cursor: col-resize;
+    touch-action: none;
+}
+
+.before-image,
+.after-image-container img {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+    user-select: none;
+}
+
+.before-image { z-index: 1; }
+
+.after-image-container {
+    position: absolute;
+    top: 0; left: 0;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 2;
+    border-right: 3px solid #fff;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.3);
+}
+
+.after-image-container img { max-width: none; }
+
+.slider-handle {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px; height: 40px;
+    background: #fff;
+    color: var(--color-secondary);
+    border-radius: 50%;
+    z-index: 3;
+    display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    pointer-events: none;
+}
+
+.case-footer { padding: 20px 25px; }
+.case-footer p { font-size: 0.95rem; color: var(--color-text); margin: 0; }
+
+/* =========================================
+   8. PÁGINA CONTACTO
+   ========================================= */
+.contact-info-box {
+    background-color: var(--color-primary);
+    color: #fff;
+    padding: 40px;
+    border-radius: 8px;
+}
+
+.contact-info-box h3 { color: #fff; }
+.contact-info-box .icon-gold { margin-right: 15px; width: 20px; text-align: center; }
+.info-item { display: flex; align-items: flex-start; margin-bottom: 25px; font-size: 1.1rem; }
+
+.contact-form-container {
+    background: #fff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-card);
+}
+
+.form-group { margin-bottom: 20px; }
+
+.form-input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: var(--transition);
+    background-color: #f9f9f9;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--color-secondary);
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+textarea.form-input { resize: vertical; height: 150px; }
+.map-container { height: 450px; width: 100%; filter: grayscale(100%) contrast(1.2); transition: var(--transition); }
+.map-container:hover { filter: grayscale(0%); }
+
+/* =========================================
+   9. FOOTER & UTILIDADES EXTRA
+   ========================================= */
+.cta-banner { background-color: var(--color-primary); color: #fff; }
+.cta-banner h2 { color: #fff; }
+.cta-subtitle { color: var(--color-text); margin-bottom: 30px; }
+
+.btn-whatsapp {
+    background-color: #25D366;
+    color: #fff;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    display: inline-flex; align-items: center; gap: 10px;
+}
+.btn-whatsapp:hover { transform: scale(1.05); }
+
+footer {
+    background-color: #020c1b;
+    color: var(--color-text);
+    padding: 80px 0 20px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+}
+
+footer h3 { color: #fff; margin-bottom: 20px; font-size: 1.2rem; }
+footer ul li { margin-bottom: 10px; }
+footer a:hover { color: var(--color-secondary); padding-left: 5px; }
+
+.footer-bottom {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.9rem;
+}
+
+/* Botón Flotante WA */
+.float-whatsapp {
+    position: fixed;
+    bottom: 30px; right: 30px;
+    width: 60px; height: 60px;
+    background-color: #25D366;
+    color: #fff;
+    border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 100;
+    transition: var(--transition);
+}
+
+.float-whatsapp:hover { transform: scale(1.1); }
+
+/* Tooltip Texto */
+.tooltip-text {
+    position: absolute;
+    right: 70px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #333;
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.tooltip-text::after {
+    content: '';
+    position: absolute;
+    top: 50%; right: -6px;
+    transform: translateY(-50%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: transparent transparent transparent #333;
+}
+
+.float-whatsapp:hover .tooltip-text {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =========================================
+   10. ANIMACIONES SCROLL REVEAL
+   ========================================= */
+.scroll-reveal, .scroll-reveal-up, .scroll-reveal-left, .scroll-reveal-right {
+    opacity: 0;
+    transition: all 1s ease-out;
+    will-change: transform, opacity;
+}
+
+.scroll-reveal-up { transform: translateY(50px); }
+.scroll-reveal-left { transform: translateX(-50px); }
+.scroll-reveal-right { transform: translateX(50px); }
+.visible { opacity: 1; transform: translate(0); }
+
+/* =========================================
+   11. RESPONSIVE (MÓVIL)
+   ========================================= */
+@media (max-width: 992px) {
+    .slide-content h1, .page-header h1 { font-size: 2.8rem; }
+}
+
+@media (max-width: 768px) {
+    .menu-toggle { display: block; z-index: 1001; }
+
+    .nav-menu {
+        position: fixed;
+        right: -100%; top: 0;
+        width: 75%; height: 100vh;
+        background-color: var(--color-primary);
+        flex-direction: column; justify-content: center;
+        transition: 0.5s;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+    }
+
+    .nav-menu.active { right: 0; }
+    .nav-menu ul { flex-direction: column; }
+
+    .grid-3, .grid-2, .gallery-grid { grid-template-columns: 1fr; }
+
+    .header-content { padding: 0 20px; }
+    .slide-content h1 { font-size: 2.2rem; }
+    .features-summary { margin-top: 0; padding-top: 40px; }
+    .about-image { margin-bottom: 40px; }
+    .page-header { height: 40vh; }
+
+    .ba-slider { aspect-ratio: 1/1; }
+    .slider-controls { display: none; }
+    .tooltip-text { display: none; }
+}
+
+/* =========================================
+   12. NUEVA ANIMACIÓN SCROLL (FLECHA REBOTE)
+   ========================================= */
+.scroll-arrow {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 2rem;
+    z-index: 10;
+    opacity: 0.8;
+    animation: bounce 2s infinite;
+    cursor: pointer;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    40% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+    60% {
+        transform: translateX(-50%) translateY(-5px);
+    }
+}
+
+/* Ocultar en pantallas muy bajas para que no tape */
+@media (max-height: 450px) {
+    .scroll-arrow { display: none; }
+}

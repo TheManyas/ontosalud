@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería de Sonrisas | Onto Salud</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="main-header">
+    <div class="container header-content">
+        <div class="logo-container">
+            <a href="index.html" class="logo-link">
+                <i class="fa-solid fa-tooth logo-icon"></i>
+                <span class="logo-text">ONTO<span class="text-gold">SALUD</span></span>
+            </a>
+        </div>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </div>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="galeria.html" class="active">Galería</a></li>
+                <li><a href="contacto.html" class="btn-primary btn-nav">Agendar Cita</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="page-header" style="background-image: url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=1920&auto=format&fit=crop');">
+    <div class="hero-overlay"></div>
+    <div class="container scroll-reveal-up">
+        <h1>Casos de <span class="text-gold">Éxito</span></h1>
+        <p style="color: #fff; font-size: 1.1rem; margin-top: 15px;">
+            <i class="fa-solid fa-hand-pointer text-gold"></i> Desliza la barra central sobre las fotos para ver el cambio.
+        </p>
+    </div>
+</section>
+
+<section class="section-padding" style="background-color: #f4f6f8;">
+    <div class="container gallery-grid">
+
+        <div class="gallery-item scroll-reveal-up">
+            <div class="case-header">
+                <h3>Diseño de Sonrisa</h3>
+                <span class="case-badge">Estética</span>
+            </div>
+
+            <div class="ba-slider">
+                <img src="img/caso1-antes.jpg" alt="Antes" class="before-image">
+
+                <div class="after-image-container">
+                    <img src="img/caso1-despues.jpg" alt="Después">
+                </div>
+
+                <div class="slider-handle"><i class="fa-solid fa-arrows-left-right"></i></div>
+            </div>
+
+            <div class="case-footer">
+                <p>Rehabilitación completa con carillas de porcelana. Corrección de forma, color y desgaste severo.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item scroll-reveal-up" style="transition-delay: 0.2s">
+            <div class="case-header">
+                <h3>Ortodoncia Invisible</h3>
+                <span class="case-badge">Alineación</span>
+            </div>
+
+            <div class="ba-slider">
+                <img src="img/caso2-antes.jpg" alt="Antes" class="before-image">
+
+                <div class="after-image-container">
+                    <img src="img/caso2-despues.jpg" alt="Después">
+                </div>
+
+                <div class="slider-handle"><i class="fa-solid fa-arrows-left-right"></i></div>
+            </div>
+
+            <div class="case-footer">
+                <p>Corrección de apiñamiento y mejora de la salud de las encías. Tratamiento de 14 meses.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="cta-banner section-padding text-center">
+    <div class="container">
+        <h2>¿Quieres ser nuestro próximo caso de éxito?</h2>
+        <p class="cta-subtitle">Agenda una evaluación para analizar tu caso.</p>
+        <a href="contacto.html" class="btn-whatsapp big-btn mt-20"><i class="fa-brands fa-whatsapp"></i> Solicitar Evaluación</a>
+    </div>
+</section>
+
+<footer id="contacto">
+    <div class="container grid-4 footer-content">
+        <div class="footer-col">
+            <div class="logo-container logo-footer">
+                <i class="fa-solid fa-tooth logo-icon"></i>
+                <span class="logo-text">ONTO<span class="text-gold">SALUD</span></span>
+            </div>
+            <p class="mt-20">Odontología de precisión para pacientes exigentes.</p>
+        </div>
+        <div class="footer-col links-col">
+            <h3>Enlaces Rápidos</h3>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="servicios.html">Tratamientos</a></li>
+                <li><a href="galeria.html">Casos de Éxito</a></li>
+            </ul>
+        </div>
+        <div class="footer-col contact-col">
+            <h3>Contacto</h3>
+            <p><i class="fa-solid fa-location-dot icon-gold"></i> Av. Larco 123, Miraflores</p>
+            <p><i class="fa-brands fa-whatsapp icon-gold"></i> +51 999 999 999</p>
+        </div>
+        <div class="footer-col hours-col">
+            <h3>Horario</h3>
+            <p>Lun - Vie: 9am - 8pm</p>
+        </div>
+    </div>
+    <div class="footer-bottom text-center">
+        <p>© 2025 Onto Salud. Diseñado por Manya Code.</p>
+    </div>
+</footer>
+
+<a href="https://wa.me/51999999999" class="float-whatsapp" target="_blank" aria-label="Chat WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span class="tooltip-text">¡Agenda aquí!</span>
+</a>
+<script src="js/script.js"></script>
+</body>
+</html>
